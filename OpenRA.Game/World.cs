@@ -197,6 +197,7 @@ namespace OpenRA
 			Timestep = ReplayTimestep = GameSpeed.Timestep;
 
 			SharedRandom = new MersenneTwister(orderManager.LobbyInfo.GlobalSettings.RandomSeed);
+
 			// Unsynced, but seeded from the game seed rather than the clock: bot modules draw their start delays
 			// from it while the world is still being built, so a clock seed makes bot games unrepeatable.
 			LocalRandom = new MersenneTwister(orderManager.LobbyInfo.GlobalSettings.RandomSeed ^ 0x5EED);
