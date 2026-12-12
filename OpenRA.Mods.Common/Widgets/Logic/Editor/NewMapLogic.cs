@@ -60,11 +60,16 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				width = Math.Max(2, width);
 				height = Math.Max(2, height);
 
-				var maxTerrainHeight = world.Map.Grid.MaximumTerrainHeight;
-				var map = new Map(Game.ModData, selectedTerrain, new Size(width + 2, height + maxTerrainHeight + 2));
+				// Frame the playable area with a border of the same on-screen width on every edge.
+				// One cell column is TileSize.Width px wide, one projected row is TileSize.Height / 2 px tall,
+				// so an isometric map needs four times as many rows as columns to look evenly framed.
+				var isometric = world.Map.Grid.Type == MapGridType.RectangularIsometric;
+				var cordonRows = isometric ? 4 : 1;
 
-				var tl = new PPos(1, 1 + maxTerrainHeight);
-				var br = new PPos(width, height + maxTerrainHeight);
+				var map = new Map(Game.ModData, selectedTerrain, new Size(width + 2, height + 2 * cordonRows));
+
+				var tl = new PPos(1, cordonRows);
+				var br = new PPos(width, height + cordonRows - 1);
 				map.SetBounds(tl, br);
 
 				map.PlayerDefinitions = new MapPlayers(map.Rules, 0).ToMiniYaml();
